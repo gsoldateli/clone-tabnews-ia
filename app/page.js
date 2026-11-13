@@ -1,6 +1,8 @@
 import Confetes from "./Confetes";
 
-export const dynamic = "force-dynamic";
+// O total muda pouco ao longo do dia: a página é gerada estaticamente e
+// revalidada em segundo plano (ISR), sem esperar a API a cada requisição.
+export const revalidate = 300;
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
@@ -8,7 +10,7 @@ async function buscarTotalDeConteudos() {
   try {
     const resposta = await fetch(
       `${TABNEWS_URL}/api/v1/contents?page=1&per_page=1&strategy=new`,
-      { cache: "no-store", signal: AbortSignal.timeout(5000) },
+      { next: { revalidate: 300 }, signal: AbortSignal.timeout(5000) },
     );
     if (!resposta.ok) return null;
 
