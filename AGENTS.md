@@ -22,3 +22,6 @@ O código do TabNews oficial é aberto e serve de referência para comportamento
 - `npm run dev`: inicia o servidor de desenvolvimento (Next.js).
 - `npm run build`: gera o build de produção.
 - `npm run start`: serve o build de produção.
+- `npm run lint`: verifica o código com o ESLint (`eslint-config-next` com Core Web Vitals).
+- `npm run format`: formata os arquivos com o Prettier.
+- `npm run format:check`: verifica a formatação sem alterar arquivos.
