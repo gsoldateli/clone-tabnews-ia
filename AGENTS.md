@@ -14,6 +14,7 @@ O código do TabNews oficial é aberto e serve de referência para comportamento
 - A stack base é Next.js, com o App Router (rotas e layouts em `app/`, arquivos estáticos em `public/`).
 - O gerenciador de pacotes é o npm. Mantenha o `package-lock.json` versionado e não misture com outros gerenciadores.
 - Mensagens de commit começam com um verbo no presente, na terceira pessoa (ex.: "Adiciona", "Corrige", "Migra").
+- Um hook de pre-commit (Husky + lint-staged, configurado em `.lintstagedrc.json`) roda `eslint --fix` e `prettier --write` nos arquivos em stage. Não pule o hook com `--no-verify`; corrija os erros apontados.
 - `CLAUDE.md` apenas importa este arquivo. Instruções para agentes devem ser escritas aqui no `AGENTS.md`.
 
 ## Comandos
